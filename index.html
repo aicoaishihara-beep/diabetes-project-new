@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>内分泌系疾患治療 — 多言語会話教材</title>
+  <link rel="stylesheet" href="css/style_dark.css">
+</head>
+<body>
+  <header>
+    <h1>内分泌系治療 — 多言語会話教材</h1>
+  </header>
+
+  <!-- 言語選択パネル -->
+  <div class="language-selector">
+    <div class="lang-group">
+      <h3>主言語（Primary）</h3>
+      <button class="main-lang" data-lang="ja">日本語</button>
+      <button class="main-lang" data-lang="en">英語</button>
+      <button class="main-lang" data-lang="zh">中国語</button>
+    </div>
+    <div class="lang-group">
+      <h3>副言語（Sub）</h3>
+      <button class="sub-lang" data-lang="ja">日本語</button>
+      <button class="sub-lang" data-lang="en">英語</button>
+      <button class="sub-lang" data-lang="zh">中国語</button>
+      <button class="sub-lang" data-lang="none">非表示</button>
+    </div>
+  </div>
+
+  <!-- セクションタブ -->
+  <nav class="section-tabs">
+    <button class="section-button" data-file="section_0_reception.html">第0部 受付</button>
+    <button class="section-button" data-file="section_1_test.html">第1部 検査</button>
+    <button class="section-button" data-file="section_2_diet.html">第2部 食事</button>
+    <button class="section-button" data-file="section_3_medicine.html">第3部 薬の説明</button>
+    <button class="section-button" data-file="section_4_payment.html">第4部 会計</button>
+    <button class="section-button" data-file="section_5_followup.html">第5部 薬局</button>
+  </nav>
+
+  <main id="section-container">
+    <p>セクションを選択してください。</p>
+  </main>
+
+  <script src="js/script_loader.js"></script>
+</body>
+</html>

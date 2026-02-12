@@ -1,0 +1,345 @@
+/* =====================================
+   多言語医療会話教材スタイル（拡張対応版）
+   ===================================== */
+
+/* ===== 基本設定 ===== */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  background-color: #f4f8fc;
+  color: #222;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #4682b4;
+  color: white;
+  text-align: center;
+  padding: 12px 10px;
+  font-size: 1.2rem;
+}
+
+footer {
+  background-color: #f1f1f1;
+  text-align: center;
+  padding: 10px;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+/* ===== セクションタブ（上部メニュー） ===== */
+.section-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background-color: #e0ebf5;
+  padding: 6px;
+  border-bottom: 2px solid #c0d3e0;
+}
+
+.section-tabs button {
+  background-color: #d0e3f5;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  margin: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+.section-tabs button:hover {
+  background-color: #b0d0f0;
+}
+
+.section-tabs button.active {
+  background-color: #4682b4;
+  color: white;
+}
+
+/* ===== 言語選択パネル ===== */
+.language-selector {
+  display: flex;
+  justify-content: space-around;
+  background-color: #eef3f8;
+  padding: 10px 8px;
+  flex-wrap: wrap;
+  border-bottom: 2px solid #ccc;
+}
+
+.lang-group {
+  text-align: center;
+  margin: 6px 8px;
+}
+
+.lang-group h3 {
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+  color: #333;
+}
+
+.lang-group button {
+  margin: 3px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #dce9f7;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.lang-group button:hover {
+  background: #c2dbf3;
+}
+
+.lang-group button.active {
+  background: #4682b4;
+  color: white;
+}
+
+/* ===== 吹き出し（会話バブル） ===== */
+.message {
+  display: flex;
+  margin: 10px 0;
+  padding: 0 8px;
+}
+
+.message.left {
+  justify-content: flex-start;
+}
+
+.message.right {
+  justify-content: flex-end;
+}
+
+.bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  background-color: #ffffff;
+  word-wrap: break-word;
+}
+
+.message.left .bubble {
+  background-color: #e6f3ff; /* 医師側：淡い青 */
+}
+
+.message.right .bubble {
+  background-color: #dff8df; /* 患者側：淡い緑 */
+}
+
+/* ===== 言語ごとの書式 ===== */
+.bubble p {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+
+.bubble p.ja {
+  font-weight: bold;
+  font-size: 1.05rem;
+  margin-bottom: 2px;
+}
+
+.bubble p.romaji {
+  font-weight: bold;
+  font-size: 1.0rem;
+  color: #555;
+  margin-bottom: 6px;
+}
+
+.bubble p.en,
+.bubble p.zh,
+.bubble p.es,
+.bubble p.vi,
+.bubble p.ko {
+  font-size: 0.9rem;
+  color: #333;
+  margin-top: 6px;
+}
+
+/* ===== 読み込み表示 ===== */
+.loading {
+  text-align: center;
+  padding: 30px;
+  color: #666;
+}
+
+/* ===== スマホ対応 ===== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1rem;
+  }
+
+  .section-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .section-tabs button {
+    width: 90%;
+    margin: 4px 0;
+    font-size: 1rem;
+  }
+
+  .language-selector {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .bubble {
+    max-width: 95%;
+    font-size: 0.95rem;
+  }
+
+  .bubble p.ja {
+    font-size: 1rem;
+  }
+
+  .bubble p.romaji {
+    font-size: 0.95rem;
+  }
+
+  .bubble p.en,
+  .bubble p.zh {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== ボタンのアニメーション効果 ===== */
+button {
+  transition: all 0.2s ease;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+/* ===== 言語表示制御の初期状態 ===== */
+.bubble p {
+  display: none; /* JSで動的に表示切替 */
+}
+
+/* 主言語を強調 */
+.bubble p.main-lang {
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+/* 副言語は少し小さく */
+.bubble p.sub-lang {
+  font-size: 0.9rem;
+}
+
+/* ローマ字は主言語が日本語のときのみJSでON */
+.bubble p.romaji {
+  font-weight: normal;
+  font-size: 1rem;
+  color: #555;
+}
+/* ==============================
+   📱 スマホ・タブレット対応
+============================== */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  .language-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0.5rem;
+  }
+
+  .lang-group h3 {
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .lang-group button {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+    margin: 2px;
+    border-radius: 6px;
+  }
+
+  .section-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0.5rem 0;
+  }
+
+  .section-button {
+    flex: 1 1 45%;
+    font-size: 0.9rem;
+    margin: 3px;
+    padding: 8px;
+  }
+
+  #section-container {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+
+  .bubble {
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+  }
+
+  .bubble p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  /* スクロールに余裕を持たせる */
+  body {
+    padding-bottom: 60px;
+  }
+}
+/* ===============================
+   🎨 ボタンのアクティブ表示スタイル
+================================= */
+button.active {
+  background-color: #cc6666 !important;
+  color: #fff !important;
+  font-weight: bold;
+  box-shadow: 0 0 6px rgba(255, 100, 100, 0.8);
+}
+
+.section-button.active {
+  background-color: #444 !important;
+  color: #fff;
+  font-weight: bold;
+  border: 2px solid #cc6666;
+}
+/* ===============================
+   🌐 言語表示の視認性調整
+================================= */
+
+/* 主言語（常に強調表示） */
+.bubble p.ja,
+.bubble p.en,
+.bubble p.zh {
+  color: #000;           /* 黒字 */
+  font-weight: bold;
+}
+
+/* ローマ字（発音補助） */
+.bubble p.romaji {
+  color: #666;           /* やや濃いグレー */
+}
+
+/* 副言語（Sub）をより明確に */
+.bubble p.sub-visible {
+  color: #2b5b8a;        /* 青系。背景が淡い場合に視認性◎ */
+  font-weight: 500;
+  opacity: 0.9;
+}
